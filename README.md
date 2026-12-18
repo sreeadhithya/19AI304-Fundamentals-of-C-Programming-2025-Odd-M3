@@ -28,7 +28,34 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() { int num, rem; int binary[32]; int i = 0, k;
+
+// Read the decimal number
+printf("Enter a decimal number: ");
+scanf("%d", &num);
+
+// Convert decimal to binary
+while (num > 0) {
+    rem = num % 2;
+    binary[i] = rem;
+    i++;
+    num = num / 2;
+}
+
+// Display binary number in reverse order
+printf("Binary equivalent: ");
+for (k = i - 1; k >= 0; k--) {
+    printf("%d", binary[k]);
+}
+
+return 0;
+}
+
 # Output:
+<img width="1559" height="625" alt="image" src="https://github.com/user-attachments/assets/90286040-8338-4bd7-b852-e6761168ddef" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +94,87 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() { int i, j, k, m; int min, max; int pos[2][2];
+
+// Read order of square matrix
+printf("Enter the order of the matrix: ");
+scanf("%d", &m);
+
+int a[m][m];
+
+// Read matrix elements
+printf("Enter the elements of the matrix:\n");
+for (i = 0; i < m; i++) {
+    for (j = 0; j < m; j++) {
+        scanf("%d", &a[i][j]);
+    }
+}
+
+// Display the matrix
+printf("\nMatrix:\n");
+for (i = 0; i < m; i++) {
+    for (j = 0; j < m; j++) {
+        printf("%4d", a[i][j]);
+    }
+    printf("\n");
+}
+
+// Find saddle point
+for (i = 0; i < m; i++) {
+
+    // Step 7.1: Assume first element is minimum
+    min = a[i][0];
+    pos[0][0] = i;
+    pos[0][1] = 0;
+
+    // Step 7.2: Find minimum in row
+    for (j = 1; j < m; j++) {
+        if (a[i][j] < min) {
+            min = a[i][j];
+            pos[0][0] = i;
+            pos[0][1] = j;
+        }
+    }
+
+    // Step 7.3: Column index of row minimum
+    j = pos[0][1];
+
+    // Step 7.4: Assume first element of column is maximum
+    max = a[0][j];
+    pos[1][0] = 0;
+    pos[1][1] = j;
+
+    // Step 7.5: Find maximum in column
+    for (k = 1; k < m; k++) {
+        if (a[k][j] > max) {
+            max = a[k][j];
+            pos[1][0] = k;
+            pos[1][1] = j;
+        }
+    }
+
+    // Step 8: Check saddle point condition
+    if (min == max &&
+        pos[0][0] == pos[1][0] &&
+        pos[0][1] == pos[1][1]) {
+
+        printf("\nSaddle Point found!");
+        printf("\nValue: %d", min);
+        printf("\nPosition: Row %d, Column %d\n",
+               pos[0][0] + 1, pos[0][1] + 1);
+        return 0;
+    }
+}
+
+printf("\nNo Saddle Point found.\n");
+return 0;
+}
+
 # Output:
+<img width="577" height="692" alt="image" src="https://github.com/user-attachments/assets/606e6b5f-6b89-444e-9101-eafd9244b006" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +208,15 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() { char s[100], d[100]; int i, len = 0, j = 0; printf("Enter a string: "); scanf("%[^\n]s", s); while (s[len] != '\0') { len++; } for (i = len - 1; i >= 0; i--) { d[j] = s[i]; j++; } d[j] = '\0'; printf("Reversed string: %s", d);
+
+return 0;
+}
 # Output:
+<img width="1550" height="644" alt="image" src="https://github.com/user-attachments/assets/c968962e-938f-43fa-91a8-635f910b8714" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +250,29 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h> #include <string.h>
+
+int main() { char s[100]; int visited[256] = {0}; int i, j, n, count; printf("Enter a string: "); scanf("%[^\n]", s); n = strlen(s); for (i = 0; i < n; i++) {
+
+    if (visited[(unsigned char)s[i]] == 0) {
+        count = 0;
+
+        for (j = 0; j < n; j++) {
+            if (s[i] == s[j]) {
+                count++;
+            }
+        }
+
+        printf("'%c' occurs %d times\n", s[i], count);
+        visited[(unsigned char)s[i]] = 1;
+    }
+}
+
+return 0;
+}
 # Output:
+<img width="1659" height="650" alt="image" src="https://github.com/user-attachments/assets/0b8cd0ae-6702-44f8-b452-5785c747dc46" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +306,65 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() { char str[200]; char words[50][50]; int i = 0, j = 0, k = 0; int wordCount = 0; int isDuplicate;
+
+// Read input string
+printf("Enter a string: ");
+scanf("%[^\n]s", str);
+
+// Step 5: Split string into words
+while (str[i] != '\0') {
+    if (str[i] == ' ') {
+        words[wordCount][j] = '\0';
+        wordCount++;
+        j = 0;
+    } else {
+        words[wordCount][j] = str[i];
+        j++;
+    }
+    i++;
+}
+words[wordCount][j] = '\0';
+wordCount++;
+
+// Step 6: Find and mark duplicate words
+for (i = 0; i < wordCount; i++) {
+    if (words[i][0] == '\0')
+        continue;
+
+    for (j = i + 1; j < wordCount; j++) {
+        isDuplicate = 1;
+        k = 0;
+
+        while (words[i][k] != '\0' || words[j][k] != '\0') {
+            if (words[i][k] != words[j][k]) {
+                isDuplicate = 0;
+                break;
+            }
+            k++;
+        }
+
+        if (isDuplicate) {
+            words[j][0] = '\0';   // mark duplicate
+        }
+    }
+}
+
+// Step 7: Print unique words
+printf("String after removing duplicate words:\n");
+for (i = 0; i < wordCount; i++) {
+    if (words[i][0] != '\0') {
+        printf("%s ", words[i]);
+    }
+}
+
+return 0;
+}
 # Output:
+<img width="900" height="382" alt="image" src="https://github.com/user-attachments/assets/d988bf93-9ca8-466c-abdc-44fd6a7ab888" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
